@@ -15,6 +15,14 @@ services:
       interval: 5s
       retries: 10
 
+  ocr:
+    build: ./src/ocr
+    ports: ["127.0.0.1:8001:8001"]
+    develop:
+      watch:
+        - { action: sync, path: ./src/ocr/app, target: /srv/app }
+        - { action: rebuild, path: ./src/ocr/uv.lock }
+
   backend:
     build: ./src/backend
     env_file: [{ path: .env, required: false }]
