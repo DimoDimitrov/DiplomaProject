@@ -1,0 +1,22 @@
+from typing import Literal, Self
+
+from pydantic import SecretStr, model_validator
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    """Read from environment variables (names are case-insensitive)."""
+
+    database_url: str
+    ocr_base_url: str = "http://localhost:8001"
+    llm_provider: Literal["fake", "google", "ollama"] = "fake"
+    llm_model: str = "gemini-helium"
+    llm_thinking_level: Literal["minimal", "low", "medium", "high", "xhigh"] = "high"
+    google_api_key: SecretStr = SecretStr("")
+    ollama_base_url: str = "http://host.docker.internal:11434"
+
+    @model_validator(mode="after")
+    def _require_google_key(self) -> Self:
+        if self.llm_provider == "google" and not self.google_api_key.get_secret_value():
+            raise ValueError("LLM_PROVIDER is 'google' but GOOGLE_API_KEY is not set")
+        return self
