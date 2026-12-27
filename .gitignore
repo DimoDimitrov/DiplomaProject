@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+/project/data/
+
+# Study texts and answer keys come from real student work
+/experimentation/**/data/
+/experimentation/**/results/
+/experimentation/**/key.json
+/experimentation/**/texts_*.json
+*.docx
+*.pdf
