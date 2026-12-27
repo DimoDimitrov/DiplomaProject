@@ -26,9 +26,10 @@ async `psycopg` does not work with the default Windows event loop.
 
 ```sh
 docker compose up --build --watch          # start all, sync code changes
-docker compose exec backend uv run pytest  # backend tests (incl. -m db)
-docker compose exec backend uv run alembic upgrade head
-docker compose exec backend uv run alembic revision --autogenerate -m "msg"
+docker compose exec backend pytest         # all backend tests, incl. -m db
+docker compose exec backend alembic upgrade head
+docker compose exec backend alembic revision --autogenerate -m "msg"
+docker compose exec ocr pytest
 
 # Lint and types (inside src/backend or src/ocr; works on Windows too)
 uv run ruff check . && uv run ruff format --check . && uv run mypy .
@@ -36,11 +37,11 @@ uv run pytest -m "not db"                  # backend tests without PostgreSQL
 uv run pytest                              # OCR tests
 
 # Frontend (inside src/frontend)
-npm run lint && npm run format:check && npx tsc --noEmit && npm test && npm run build
+npm run lint && npm run format:check && npm run typecheck && npm test && npm run build
 
-# API types: after changing backend routes or schemas
-cd src/backend && uv run python scripts/export_openapi.py
-cd src/frontend && npm run api:types       # commit openapi.json and the generated types
+# API types: after changing backend routes or schemas (CI fails if they are stale)
+cd src/backend && uv run python -m scripts.export_openapi   # writes frontend/openapi.json
+cd src/frontend && npm run api:types       # writes src/lib/api/schema.d.ts; commit both
 ```
 
 ## Rules
