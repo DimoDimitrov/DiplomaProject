@@ -1,11 +1,14 @@
 from typing import Literal, Self
 
 from pydantic import SecretStr, model_validator
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     """Read from environment variables (names are case-insensitive)."""
+
+    # Error messages must never echo the input: it contains the API key.
+    model_config = SettingsConfigDict(hide_input_in_errors=True)
 
     database_url: str
     ocr_base_url: str = "http://localhost:8001"

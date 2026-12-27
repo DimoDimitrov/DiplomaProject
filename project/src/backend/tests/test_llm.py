@@ -38,3 +38,12 @@ def test_google_without_key_fails_at_startup(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("GOOGLE_API_KEY", "")
     with pytest.raises(ValidationError, match="GOOGLE_API_KEY is not set"):
         create_app()
+
+
+def test_settings_errors_do_not_show_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", DB)
+    monkeypatch.setenv("GOOGLE_API_KEY", "secret-key-123")
+    monkeypatch.setenv("LLM_THINKING_LEVEL", "wrong")
+    with pytest.raises(ValidationError) as error:
+        Settings()
+    assert "secret-key-123" not in str(error.value)
