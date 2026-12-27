@@ -1,0 +1,37 @@
+name: protocol-scanner
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: scanner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scanner}
+      POSTGRES_DB: scanner
+    # Host port 5433: a local Windows PostgreSQL already uses 5432.
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db-data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scanner -d scanner"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./src/backend
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql+psycopg://scanner:${POSTGRES_PASSWORD:-scanner}@db:5432/scanner
+      OCR_BASE_URL: http://ocr:8001
+      LANGSMITH_TRACING: "false"
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+    develop:
+      watch:
+        - { action: sync, path: ./src/backend/app, target: /srv/app }
+        - { action: sync, path: ./src/backend/tests, target: /srv/tests }
+        - { action: sync, path: ./src/backend/migrations, target: /srv/migrations }
+        - { action: rebuild, path: ./src/backend/uv.lock }
+
+volumes:
+  db-data:
