@@ -1,0 +1,79 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Protocol Scanner",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Health": {
+        "properties": {
+          "database": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Database"
+          },
+          "ocr": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Ocr"
+          },
+          "llm": {
+            "$ref": "#/components/schemas/LlmInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "database",
+          "ocr",
+          "llm"
+        ],
+        "title": "Health"
+      },
+      "LlmInfo": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "model"
+        ],
+        "title": "LlmInfo"
+      }
+    }
+  }
+}

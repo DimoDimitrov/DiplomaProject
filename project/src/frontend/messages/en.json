@@ -1,0 +1,21 @@
+{
+  "HomePage": {
+    "title": "Protocol Scanner",
+    "subtitle": "Checks student protocols for signs of AI writing and matches with other sources."
+  },
+  "LanguageSwitch": {
+    "label": "Language",
+    "bg": "Български",
+    "en": "English"
+  },
+  "Status": {
+    "heading": "Service status",
+    "loading": "Checking services…",
+    "backendDown": "The server is not responding. Check that the backend service is running.",
+    "database": "Database",
+    "ocr": "Text recognition (OCR)",
+    "llm": "Language model",
+    "up": "up",
+    "down": "down"
+  }
+}

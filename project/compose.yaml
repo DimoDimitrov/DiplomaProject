@@ -41,5 +41,17 @@ services:
         - { action: sync, path: ./src/backend/migrations, target: /srv/migrations }
         - { action: rebuild, path: ./src/backend/uv.lock }
 
+  frontend:
+    build: ./src/frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [backend]
+    develop:
+      watch:
+        - { action: sync, path: ./src/frontend/src, target: /srv/src }
+        - { action: sync, path: ./src/frontend/messages, target: /srv/messages }
+        - { action: rebuild, path: ./src/frontend/package-lock.json }
+
 volumes:
   db-data:
