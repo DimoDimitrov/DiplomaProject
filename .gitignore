@@ -27,10 +27,8 @@ Thumbs.db
 !.env.example
 /project/data/
 
-# Study texts and answer keys come from real student work
-/experimentation/**/data/
-/experimentation/**/results/
-/experimentation/**/key.json
-/experimentation/**/texts_*.json
+# The study stays local: its texts and answer keys come from real student work,
+# and this repository is public.
+/experimentation/
 *.docx
 *.pdf

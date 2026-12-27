@@ -78,7 +78,7 @@ CI (GitHub Actions) runs all of this on every push and pull request.
 ```
 .github/workflows/ci.yml   CI
 docs/                      architecture and decision records
-experimentation/           the detection study (separate work, not part of the app)
+experimentation/           the detection study (local only, not in git)
 project/compose.yaml       all services
 project/src/backend/       FastAPI + PostgreSQL + LLM
 project/src/ocr/           OCR service

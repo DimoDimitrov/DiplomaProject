@@ -7,7 +7,7 @@ A bachelor diploma project. A teacher uploads a student protocol, course task or
 AI writing and matches with other sources. It shows evidence, never a verdict or a guilt percentage.
 
 ```
-experimentation/          detection study: DO NOT EDIT, it is worked on in parallel
+experimentation/          detection study: DO NOT EDIT; local only, ignored by git
 docs/                     architecture.md, decisions/ (ADRs)
 project/compose.yaml      all services, one command
 project/src/backend/      FastAPI, PostgreSQL, LLM (Python 3.13, uv)
