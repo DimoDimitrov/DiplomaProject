@@ -50,7 +50,7 @@ export function HealthStatus() {
     );
   }
 
-  const { database, ocr, llm } = state.health;
+  const { database, ocr, storage, llm } = state.health;
   return (
     <section aria-labelledby="status-heading">
       <h2 id="status-heading" className="mb-2 text-lg font-medium">
@@ -64,6 +64,10 @@ export function HealthStatus() {
         <dt>{t("ocr")}</dt>
         <dd className={ocr === "up" ? "text-green-600" : "text-red-600"}>
           {t(ocr)}
+        </dd>
+        <dt>{t("storage")}</dt>
+        <dd className={storage === "up" ? "text-green-600" : "text-red-600"}>
+          {t(storage)}
         </dd>
         <dt>{t("llm")}</dt>
         <dd>

@@ -8,6 +8,7 @@ from app.api import health
 from app.config import Settings
 from app.db.session import create_engine
 from app.external.ocr import OcrClient
+from app.external.storage import FileStorage
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -25,5 +26,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.sessionmaker = async_sessionmaker(engine, expire_on_commit=False)
     app.state.ocr = OcrClient(settings.ocr_base_url)
+    app.state.storage = FileStorage(settings.storage_dir)
     app.include_router(health.router, prefix="/api")
     return app

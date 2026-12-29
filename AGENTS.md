@@ -8,16 +8,44 @@ AI writing and matches with other sources. It shows evidence, never a verdict or
 
 ```
 experimentation/          detection study: DO NOT EDIT; local only, ignored by git
-docs/                     architecture.md, decisions/ (ADRs)
+docs/                     development-plan.md, architecture.md, decisions/ (ADRs)
 project/compose.yaml      all services, one command
 project/src/backend/      FastAPI, PostgreSQL, LLM (Python 3.13, uv)
   app/api/                HTTP routes only
   app/db/                 engine, session, Base
-  app/external/           EVERY call that leaves the backend (llm.py, ocr.py)
+  app/external/           EVERY call that leaves the backend (llm.py, ocr.py, storage.py)
   migrations/             Alembic
 project/src/ocr/          OCR service: image in, lines of text out (no documents, no users)
 project/src/frontend/     Next.js 16, next-intl (bg default, en); see its own AGENTS.md
 ```
+
+## The plan
+
+`docs/development-plan.md` is the main plan: scope, stages and their status, open questions. Read it
+before you start work. Work on one stage at a time, and update its status in the same commit that
+finishes it. Changes to scope, decisions or stage order need Dimo's agreement first.
+
+## How to work
+
+- Before coding a stage, check that it has a detailed section in the plan. If not, write one
+  and wait for Dimo's approval.
+- When something in the plan is impossible or unclear, stop and ask. Don't swap a technology
+  or invent a missing decision (for example, detection rules before the study ends).
+- Spend as few tokens as possible on tests and documentation:
+  - Don't write tests. Dimo tests the project himself, with a separate tester skill.
+  - Keep documentation really short. Only fix lines that your change made wrong; don't add new
+    docs files or long explanations. Dimo writes the full documentation when the project is done.
+- Never commit or push on your own. Leave the changes uncommitted, report, and wait until Dimo
+  has checked the work and asks for a commit.
+- Before a commit: lint and types pass for every service you touched, and API types are
+  regenerated if routes or schemas changed.
+- Stage files by path. Never `git add -A` or `git add .` (it once picked up the study's files).
+- Say so when you add a library, and why. Prefer what is already installed.
+- Every schema change is an Alembic migration, read before it is committed. Never edit a
+  migration that has been pushed; add a new one.
+- Logs and error messages never contain document text, names or keys.
+- End each piece of work with a short report: what was done, what differs from the plan,
+  what was not checked.
 
 ## Commands
 
@@ -56,8 +84,7 @@ cd src/frontend && npm run api:types       # writes src/lib/api/schema.d.ts; com
 - OCR text is never "corrected" by an LLM, because that would change the student's style.
 - The LLM, OCR engine and web search must stay replaceable through settings. Nothing outside
   `app/external/llm.py` imports a provider package; use LangChain's `BaseChatModel`.
-- Real student documents, keys and personal data are never committed or used in tests. Tests use
-  invented text. Tests never use the internet or a real key; mark PostgreSQL tests with `db`.
+- Real student documents, keys and personal data are never committed or used in tests.
 - Never ask for, print or commit an API key. Everything must work with `LLM_PROVIDER=fake`.
 - Prefer the simplest code that works. Dimo must be able to explain every part at the defence.
 - Don't add libraries, services or folders nobody asked for; don't add empty placeholders.
@@ -70,4 +97,4 @@ cd src/frontend && npm run api:types       # writes src/lib/api/schema.d.ts; com
 - PostgreSQL 18 volume goes at `/var/lib/postgresql`, not `.../data`.
 - The OCR service must never get another `opencv-*` package (PaddleOCR brings its own).
 - Gemini Helium takes `thinking_level`; don't set `temperature` or `top_p` for it.
-- `LANGSMITH_TRACING=false` always; LangSmith is not used.
+- `LANGSMITH_TRACING` stays `false` until stage 4 adds tracing (see the plan), and always in CI.

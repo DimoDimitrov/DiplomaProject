@@ -12,7 +12,9 @@ MakeClient = Callable[[str, bool], TestClient]
 def test_everything_up(make_client: MakeClient, database_url: str) -> None:
     response = make_client(database_url, True).get("/api/health")
     assert response.status_code == 200
-    assert response.json() == {
+    body = response.json()
+    body.pop("storage")  # depends on whether the test environment has the storage service
+    assert body == {
         "database": "up",
         "ocr": "up",
         "llm": {"provider": "fake", "model": "gemini-helium"},

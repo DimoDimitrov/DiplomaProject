@@ -44,6 +44,14 @@
             ],
             "title": "Ocr"
           },
+          "storage": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ],
+            "title": "Storage"
+          },
           "llm": {
             "$ref": "#/components/schemas/LlmInfo"
           }
@@ -52,6 +60,7 @@
         "required": [
           "database",
           "ocr",
+          "storage",
           "llm"
         ],
         "title": "Health"

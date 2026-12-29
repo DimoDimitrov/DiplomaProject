@@ -6,7 +6,8 @@ separate things: **signs of AI writing** and **matches with other sources** (pla
 evidence, never a verdict or a guilt percentage.
 
 **Status:** foundation only. The services start, talk to each other and show their state on one
-page. Upload, detection, plagiarism checks and chat are not built yet. See
+page. Upload, detection, plagiarism checks and chat are not built yet. What comes next is in
+[docs/development-plan.md](docs/development-plan.md). See also
 [docs/architecture.md](docs/architecture.md) and [docs/decisions/](docs/decisions/).
 
 ## What you need
@@ -38,7 +39,7 @@ the OCR service and the LLM setting, in Bulgarian (`/bg`) or English (`/en`).
 PostgreSQL is published on host port **5433**, so it doesn't clash with a local PostgreSQL on 5432.
 
 `--watch` copies your code changes into the running containers. Leave it out for a plain start.
-Stop everything with `Ctrl+C` or `docker compose down`. Add `-v` to also delete the database.
+Stop everything with `Ctrl+C` or `docker compose down`. Add `-v` to also delete the database **and all stored files**.
 
 ### Settings
 

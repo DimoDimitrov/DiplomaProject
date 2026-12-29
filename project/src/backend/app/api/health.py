@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.config import Settings
 from app.db.session import get_session
 from app.external.ocr import OcrClient
+from app.external.storage import FileStorage
 
 router = APIRouter()
 
@@ -24,6 +25,7 @@ class LlmInfo(BaseModel):
 class Health(BaseModel):
     database: ServiceState
     ocr: ServiceState
+    storage: ServiceState
     llm: LlmInfo
 
 
@@ -41,9 +43,11 @@ async def health(
 ) -> Health:
     settings: Settings = request.app.state.settings
     ocr: OcrClient = request.app.state.ocr
+    storage: FileStorage = request.app.state.storage
     db_up, ocr_up = await asyncio.gather(_database_is_up(session), ocr.is_up())
     return Health(
         database="up" if db_up else "down",
         ocr="up" if ocr_up else "down",
+        storage="up" if storage.is_up() else "down",
         llm=LlmInfo(provider=settings.llm_provider, model=settings.llm_model),
     )

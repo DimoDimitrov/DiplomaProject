@@ -18,7 +18,7 @@ Documents come from real students, so personal data must be controlled in one pl
 | Interface languages | next-intl, Bulgarian (default) and English | The users are Bulgarian teachers; English for the defence and for foreign staff. Message files keep all visible text in one place. |
 | Backend | Python 3.13, FastAPI, Pydantic, uv | The LLM and OCR libraries are in Python. Pydantic validates LLM output. Python 3.13 because PaddlePaddle has no wheels for 3.14. |
 | Database | PostgreSQL 18, SQLAlchemy 2.1 (async), Alembic, `psycopg` 3 | One database for data, jobs and progress events, so no Redis or Celery. `psycopg` is the only driver, for both async and migrations. |
-| Agent | LangGraph, without LangSmith | Fixed-step graphs for analysis, a tool-using agent for chat. Traces are not sent to a third party (`LANGSMITH_TRACING=false`). |
+| Agent | LangGraph, with LangSmith tracing from stage 4 | Fixed-step graphs for analysis, a tool-using agent for chat. LangSmith shows each step of a run. Changed on 2026-12-28; at first LangSmith was not used. Off by default. Traces keep the full text, including names. |
 | LLM | `fake` (default), `google`, `ollama`, chosen by settings | `fake` makes everything work without a key. The first model to test is Gemini Helium, which is not final, so only `app/external/llm.py` knows the provider. LangChain's `BaseChatModel` is the shared interface. |
 | OCR | Separate FastAPI service, never an LLM | OCR engines (PaddleOCR, TrOCR) are large and pin their own OpenCV, so they get their own dependencies. An LLM would "correct" the student's text and change their style. |
 | Web search | TinyFish, behind a swappable interface (later) | Search and page reading in one service. |

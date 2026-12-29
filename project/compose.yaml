@@ -32,6 +32,8 @@ services:
       LANGSMITH_TRACING: "false"
     extra_hosts: ["host.docker.internal:host-gateway"]
     ports: ["127.0.0.1:8000:8000"]
+    # Uploaded and generated files (STORAGE_DIR). Mount it only into the backend and its worker.
+    volumes: ["file-data:/data/files"]
     depends_on:
       db: { condition: service_healthy }
     develop:
@@ -55,3 +57,4 @@ services:
 
 volumes:
   db-data:
+  file-data:

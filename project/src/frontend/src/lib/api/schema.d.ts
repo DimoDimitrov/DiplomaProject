@@ -37,6 +37,11 @@ export interface components {
              * @enum {string}
              */
             ocr: "up" | "down";
+            /**
+             * Storage
+             * @enum {string}
+             */
+            storage: "up" | "down";
             llm: components["schemas"]["LlmInfo"];
         };
         /** LlmInfo */

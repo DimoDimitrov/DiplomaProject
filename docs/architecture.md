@@ -18,6 +18,7 @@ flowchart LR
     browser -->|"pages and /api/*"| frontend
     frontend -->|"/api/* forwarded"| backend
     backend --> db
+    backend -->|"app/external/storage.py"| files[("file-data volume")]
     backend -->|"app/external/ocr.py"| ocr
     backend -.->|"app/external/llm.py"| ollama
     backend -.->|"app/external/llm.py"| google
@@ -30,13 +31,14 @@ flowchart LR
 | `backend`  | FastAPI. The only service that uses the database or an LLM. Every call that leaves it goes through `app/external/`. |
 | `ocr`      | Image in, lines of text out (with box, printed or handwritten, language, confidence). Knows nothing about documents or users. It has its own dependencies, because OCR engines bring heavy, conflicting packages. |
 | `db`       | PostgreSQL 18. The schema is managed by Alembic. The backend container runs `alembic upgrade head` before it starts. |
+| `file-data` | Docker volume with the bytes of every file, mounted only into the backend; the database holds the facts. Files are never overwritten. Scaling to several pods (Kubernetes) would need a shared filesystem instead. |
 
 Ollama runs directly on Windows (it needs the GPU) and is reached at
 `http://host.docker.internal:11434`.
 
 ## What exists now
 
-- `GET /api/health`: checks the database and the OCR service (2 seconds each) and returns the LLM
+- `GET /api/health`: checks the database, the OCR service and the file storage (2 seconds each) and returns the LLM
   provider and model names. It always answers 200 and marks a failing service as `down`.
 - `POST /v1/recognize` on the OCR service, backed by a `StubEngine` that returns fixed lines.
 - `create_chat_model(settings)` returns a LangChain `BaseChatModel` for `fake`, `google` or

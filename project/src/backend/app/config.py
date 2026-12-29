@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Literal, Self
 
 from pydantic import SecretStr, model_validator
@@ -17,6 +18,7 @@ class Settings(BaseSettings):
     llm_thinking_level: Literal["minimal", "low", "medium", "high", "xhigh"] = "high"
     google_api_key: SecretStr = SecretStr("")
     ollama_base_url: str = "http://host.docker.internal:11434"
+    storage_dir: Path = Path("/data/files")
 
     @model_validator(mode="after")
     def _require_google_key(self) -> Self:
